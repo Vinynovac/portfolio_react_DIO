@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Vinícius Coimbra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body {background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
+.container {max-width:800px; width:100%; background:rgba(0,0,0,0.7); border-radius:15px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+.screen {display:none; padding:30px;}
+.screen.active {display:block;}
+.header {text-align:center; padding:30px 20px; background:rgba(0,0,0,0.4);}
+.profile-photo {width:150px; height:150px; border-radius:50%; object-fit:cover; border:5px solid #fff; box-shadow:0 5px 15px rgba(0,0,0,0.3); margin-bottom:20px;}
+.header h1 {font-size:2.5rem; margin-bottom:10px; color:#fdbb2d;}
+.header p {font-size:1.2rem; opacity:0.9;}
+.links-container {display:flex; flex-direction:column; gap:15px; margin-top:20px;}
+.link-btn {display:flex; align-items:center; justify-content:center; gap:10px; padding:15px; color:white; text-decoration:none; border-radius:50px; font-weight:bold; transition:all 0.3s ease; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.link-btn:hover {transform:translateY(-3px); box-shadow:0 6px 15px rgba(0,0,0,0.3);}
+.link-btn.linkedin {background:linear-gradient(to right,#0077b5,#005983);}
+.link-btn.github {background:linear-gradient(to right,#333,#000);}
+.link-btn.whatsapp {background:linear-gradient(to right,#25D366,#128C7E);}
+.link-btn.skills {background:linear-gradient(to right,#fdbb2d,#b21f1f);}
+.skill {display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding:10px; background:rgba(255,255,255,0.1); border-radius:8px;}
+.skill-stars {display:flex; gap:5px; color:#fdbb2d;}
+.back-btn {display:inline-block; margin-top:20px; padding:10px 20px; background:rgba(255,255,255,0.1); color:white; text-decoration:none; border-radius:50px; transition:all 0.3s ease;}
+.back-btn:hover {background:rgba(255,255,255,0.2);}
+.footer {text-align:center; padding:20px; background:rgba(0,0,0,0.4); font-size:0.9rem; opacity:0.8;}
+@media(max-width:600px){.header h1{font-size:2rem;}.profile-photo{width:120px;height:120px;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Home -->
+  <div class="screen active" id="home-screen">
+    <div class="header">
+      <img src="/foto.jpg" alt="Vinícius Coimbra" class="profile-photo">
+      <h1>Vinícius Coimbra</h1>
+      <p>Desenvolvedor Front-end</p>
+    </div>
+    <div class="links-container">
+      <a href="https://www.linkedin.com/in/viniciusncoimbra/" target="_blank" class="link-btn linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/Vinynovac" target="_blank" class="link-btn github"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://wa.me/5538991263704" target="_blank" class="link-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="#" class="link-btn skills" id="skills-btn"><i class="fas fa-code"></i> Minhas Skills</a>
+    </div>
+    <div class="footer">© 2023 Vinícius Coimbra - Todos os direitos reservados</div>
+  </div>
+
+  <!-- Skills -->
+  <div class="screen" id="skills-screen">
+    <h2>Minhas Skills</h2>
+    <div class="skill"><span>HTML</span><div class="skill-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+    <div class="skill"><span>CSS</span><div class="skill-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+    <div class="skill"><span>JavaScript</span><div class="skill-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+    <div class="skill"><span>React</span><div class="skill-stars"><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></div>
+    <div class="skill"><span>Node.js</span><div class="skill-stars"><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></div>
+    <a href="#" class="back-btn" id="back-btn"><i class="fas fa-arrow-left"></i> Voltar para o Início</a>
+    <div class="footer">© 2023 Vinícius Coimbra - Todos os direitos reservados</div>
+  </div>
+</div>
+
+<script>
+// Navegação
+document.getElementById('skills-btn').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('home-screen').classList.remove('active');
+  document.getElementById('skills-screen').classList.add('active');
+});
+
+document.getElementById('back-btn').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('skills-screen').classList.remove('active');
+  document.getElementById('home-screen').classList.add('active');
+});
+</script>
+</body>
+</html>
